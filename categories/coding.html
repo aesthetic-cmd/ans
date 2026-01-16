@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI编程工具 - 极简导航</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Mobile Header -->
+    <header class="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                <i data-lucide="compass" class="text-white w-5 h-5"></i>
+            </div>
+            <span class="font-bold text-slate-800">极简导航</span>
+        </div>
+        <button id="menu-toggle" class="p-2 text-slate-600">
+            <i data-lucide="menu"></i>
+        </button>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="fixed md:sticky top-0 left-0 h-screen w-64 bg-white border-r z-40 sidebar-transition sidebar-closed md:translate-x-0 custom-scrollbar overflow-y-auto">
+            <div class="p-6 hidden md:flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-200">
+                    <i data-lucide="compass" class="text-white"></i>
+                </div>
+                <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-800 to-slate-600">极简导航</h1>
+            </div>
+
+            <nav class="px-4 py-2 space-y-1" id="category-nav">
+                <p class="px-3 py-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">常用推荐</p>
+                <a href="../index.html#recommend" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="star" class="w-5 h-5"></i>
+                    <span>精选推荐</span>
+                </a>
+                <a href="../index.html#tools" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="wrench" class="w-5 h-5"></i>
+                    <span>在线工具</span>
+                </a>
+                <a href="../index.html#design" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="palette" class="w-5 h-5"></i>
+                    <span>设计资源</span>
+                </a>
+
+                <p class="px-3 py-2 mt-6 text-xs font-semibold text-slate-400 uppercase tracking-wider">技术开发</p>
+                <a href="../index.html#dev" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="code" class="w-5 h-5"></i>
+                    <span>开发框架</span>
+                </a>
+                <a href="../index.html#learning" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                    <span>学习平台</span>
+                </a>
+                <a href="../index.html#ai" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                    <span>人工智能</span>
+                </a>
+
+                <p class="px-3 py-2 mt-6 text-xs font-semibold text-slate-400 uppercase tracking-wider">其他分类</p>
+                <a href="../index.html#fun" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                    <span>摸鱼神技</span>
+                </a>
+            </nav>
+
+            <div class="mt-auto p-6 border-t">
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <p class="text-sm font-medium text-slate-800 mb-1">投稿资源</p>
+                    <p class="text-xs text-slate-500 mb-3">发现好站？欢迎向我们推荐分享。</p>
+                    <button class="w-full py-2 bg-white border border-slate-200 text-slate-600 text-xs font-semibold rounded-lg hover:border-blue-500 hover:text-blue-500 transition-colors">立即提交</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 min-w-0 p-4 md:p-8 lg:p-12">
+            <!-- Search Bar -->
+            <div class="max-w-4xl mx-auto mb-12">
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 group-focus-within:text-blue-500 transition-colors"></i>
+                    </div>
+                    <input type="text" id="search-input" placeholder="输入关键字搜索AI编程工具..." 
+                        class="block w-full pl-14 pr-4 py-4 bg-white border border-slate-200 rounded-2xl shadow-sm focus:ring-2 focus:ring-blue-100 focus:border-blue-400 transition-all outline-none text-slate-700">
+                </div>
+                <div class="flex flex-wrap gap-2 mt-4 px-2 overflow-x-auto whitespace-nowrap pb-2 no-scrollbar">
+                    <span class="text-xs text-slate-400 font-medium py-1">热门搜索:</span>
+                    <button class="search-tag text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-500 px-3 py-1 rounded-full transition-colors">GitHub Copilot</button>
+                    <button class="search-tag text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-500 px-3 py-1 rounded-full transition-colors">Cursor</button>
+                    <button class="search-tag text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-500 px-3 py-1 rounded-full transition-colors">Codeium</button>
+                    <button class="search-tag text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-500 px-3 py-1 rounded-full transition-colors">CodeLlama</button>
+                </div>
+            </div>
+
+            <!-- Category Header -->
+            <div class="max-w-4xl mx-auto mb-8">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600">
+                        <i data-lucide="code" class="w-6 h-6"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-slate-800">AI编程工具</h1>
+                </div>
+                <p class="text-slate-500">精选高质量AI编程工具，帮助开发者提高代码效率和质量。</p>
+            </div>
+
+            <!-- Tool List -->
+            <div id="content-area" class="max-w-4xl mx-auto space-y-12">
+                <section>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- GitHub Copilot -->
+                        <a href="https://github.com/features/copilot" target="_blank" class="card-hover bg-white p-6 rounded-xl border border-slate-100 flex flex-col">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center border border-slate-100 p-2">
+                                    <img src="https://github.com/favicon.ico" alt="GitHub Copilot" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800 hover:text-blue-600 transition-colors">GitHub Copilot</h3>
+                                    <div class="flex gap-1 mt-1">
+                                        <span class="text-xs bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full">热门</span>
+                                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">GitHub</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-500 flex-1 mb-4">GitHub和OpenAI合作开发的AI编程助手，在编辑器中提供实时代码建议和补全。</p>
+                            <div class="pt-4 border-t">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>GitHub</span>
+                                    <span>付费</span>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <!-- Cursor -->
+                        <a href="https://cursor.sh" target="_blank" class="card-hover bg-white p-6 rounded-xl border border-slate-100 flex flex-col">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center border border-slate-100 p-2">
+                                    <img src="https://cursor.sh/favicon.ico" alt="Cursor" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800 hover:text-blue-600 transition-colors">Cursor</h3>
+                                    <div class="flex gap-1 mt-1">
+                                        <span class="text-xs bg-green-100 text-green-600 px-2 py-0.5 rounded-full">IDE</span>
+                                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">AI集成</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-500 flex-1 mb-4">专为AI编程设计的代码编辑器，内置强大的AI辅助功能，支持代码生成、解释和调试。</p>
+                            <div class="pt-4 border-t">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>Cursor Team</span>
+                                    <span>免费/付费</span>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <!-- Codeium -->
+                        <a href="https://codeium.com" target="_blank" class="card-hover bg-white p-6 rounded-xl border border-slate-100 flex flex-col">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center border border-slate-100 p-2">
+                                    <img src="https://codeium.com/favicon.ico" alt="Codeium" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800 hover:text-blue-600 transition-colors">Codeium</h3>
+                                    <div class="flex gap-1 mt-1">
+                                        <span class="text-xs bg-purple-100 text-purple-600 px-2 py-0.5 rounded-full">多语言</span>
+                                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">免费</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-500 flex-1 mb-4">AI代码助手，支持100多种编程语言，提供代码补全、生成和重构功能。</p>
+                            <div class="pt-4 border-t">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>Codeium</span>
+                                    <span>免费/付费</span>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <!-- CodeLlama -->
+                        <a href="https://ai.meta.com/codellama/" target="_blank" class="card-hover bg-white p-6 rounded-xl border border-slate-100 flex flex-col">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center border border-slate-100 p-2">
+                                    <img src="https://ai.meta.com/favicon.ico" alt="CodeLlama" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800 hover:text-blue-600 transition-colors">CodeLlama</h3>
+                                    <div class="flex gap-1 mt-1">
+                                        <span class="text-xs bg-red-100 text-red-600 px-2 py-0.5 rounded-full">开源</span>
+                                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">Meta</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-500 flex-1 mb-4">Meta开发的开源AI代码生成模型，支持多种编程语言和代码生成任务。</p>
+                            <div class="pt-4 border-t">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>Meta</span>
+                                    <span>免费</span>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <!-- Tabnine -->
+                        <a href="https://www.tabnine.com" target="_blank" class="card-hover bg-white p-6 rounded-xl border border-slate-100 flex flex-col">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center border border-slate-100 p-2">
+                                    <img src="https://www.tabnine.com/favicon.ico" alt="Tabnine" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800 hover:text-blue-600 transition-colors">Tabnine</h3>
+                                    <div class="flex gap-1 mt-1">
+                                        <span class="text-xs bg-yellow-100 text-yellow-600 px-2 py-0.5 rounded-full">老牌</span>
+                                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">企业级</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-500 flex-1 mb-4">AI代码补全工具，支持多种编程语言和IDE，提供个性化的代码建议。</p>
+                            <div class="pt-4 border-t">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>Tabnine</span>
+                                    <span>免费/付费</span>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <!-- Sourcegraph Cody -->
+                        <a href="https://sourcegraph.com/cody" target="_blank" class="card-hover bg-white p-6 rounded-xl border border-slate-100 flex flex-col">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center border border-slate-100 p-2">
+                                    <img src="https://sourcegraph.com/favicon.ico" alt="Sourcegraph Cody" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800 hover:text-blue-600 transition-colors">Sourcegraph Cody</h3>
+                                    <div class="flex gap-1 mt-1">
+                                        <span class="text-xs bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full">代码搜索</span>
+                                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">智能助手</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-500 flex-1 mb-4">结合代码搜索的AI编程助手，帮助开发者理解和导航大型代码库。</p>
+                            <div class="pt-4 border-t">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>Sourcegraph</span>
+                                    <span>免费/付费</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="max-w-4xl mx-auto mt-20 pt-8 border-t border-slate-200 text-center">
+                <p class="text-sm text-slate-400">© 2024 极简导航 - 基于现代网页技术构建</p>
+                <div class="flex justify-center gap-4 mt-4">
+                    <a href="#" class="text-slate-300 hover:text-slate-500"><i data-lucide="github" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-slate-300 hover:text-slate-500"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-slate-300 hover:text-slate-500"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Mobile Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-30 hidden md:hidden"></div>
+
+    <script type="module" src="../assets/js/app.js"></script>
+</body>
+</html>

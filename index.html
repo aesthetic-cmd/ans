@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极简导航 - 发现优秀资源</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Mobile Header -->
+    <header class="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                <i data-lucide="compass" class="text-white w-5 h-5"></i>
+            </div>
+            <span class="font-bold text-slate-800">极简导航</span>
+        </div>
+        <button id="menu-toggle" class="p-2 text-slate-600">
+            <i data-lucide="menu"></i>
+        </button>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="fixed md:sticky top-0 left-0 h-screen w-64 bg-white border-r z-40 sidebar-transition sidebar-closed md:translate-x-0 custom-scrollbar overflow-y-auto">
+            <div class="p-6 hidden md:flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-200">
+                    <i data-lucide="compass" class="text-white"></i>
+                </div>
+                <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-800 to-slate-600">极简导航</h1>
+            </div>
+
+            <nav class="px-4 py-2 space-y-1" id="category-nav">
+                <p class="px-3 py-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">常用推荐</p>
+                <a href="#recommend" class="nav-item active-nav flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="star" class="w-5 h-5"></i>
+                    <span>精选推荐</span>
+                </a>
+                <a href="#tools" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="wrench" class="w-5 h-5"></i>
+                    <span>在线工具</span>
+                </a>
+                <a href="#design" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="palette" class="w-5 h-5"></i>
+                    <span>设计资源</span>
+                </a>
+
+                <p class="px-3 py-2 mt-6 text-xs font-semibold text-slate-400 uppercase tracking-wider">技术开发</p>
+                <a href="#dev" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="code" class="w-5 h-5"></i>
+                    <span>开发框架</span>
+                </a>
+                <a href="#learning" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                    <span>学习平台</span>
+                </a>
+                <a href="#ai" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                    <span>人工智能</span>
+                </a>
+
+                <p class="px-3 py-2 mt-6 text-xs font-semibold text-slate-400 uppercase tracking-wider">其他分类</p>
+                <a href="#fun" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                    <span>摸鱼神技</span>
+                </a>
+            </nav>
+
+            <div class="mt-auto p-6 border-t">
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <p class="text-sm font-medium text-slate-800 mb-1">投稿资源</p>
+                    <p class="text-xs text-slate-500 mb-3">发现好站？欢迎向我们推荐分享。</p>
+                    <button class="w-full py-2 bg-white border border-slate-200 text-slate-600 text-xs font-semibold rounded-lg hover:border-blue-500 hover:text-blue-500 transition-colors">立即提交</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 min-w-0 p-4 md:p-8 lg:p-12">
+            <!-- Search Bar -->
+            <div class="max-w-4xl mx-auto mb-12">
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 group-focus-within:text-blue-500 transition-colors"></i>
+                    </div>
+                    <input type="text" id="search-input" placeholder="输入关键字搜索网站..." 
+                        class="block w-full pl-14 pr-4 py-4 bg-white border border-slate-200 rounded-2xl shadow-sm focus:ring-2 focus:ring-blue-100 focus:border-blue-400 transition-all outline-none text-slate-700">
+                </div>
+                <div class="flex flex-wrap gap-2 mt-4 px-2 overflow-x-auto whitespace-nowrap pb-2 no-scrollbar">
+                    <span class="text-xs text-slate-400 font-medium py-1">热门搜索:</span>
+                    <button class="search-tag text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-500 px-3 py-1 rounded-full transition-colors">ChatGPT</button>
+                    <button class="search-tag text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-500 px-3 py-1 rounded-full transition-colors">Midjourney</button>
+                    <button class="search-tag text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-500 px-3 py-1 rounded-full transition-colors">Tailwind CSS</button>
+                    <button class="search-tag text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-500 px-3 py-1 rounded-full transition-colors">Github</button>
+                </div>
+            </div>
+
+            <!-- Content Sections -->
+            <div id="content-area" class="max-w-7xl mx-auto space-y-12">
+                <!-- Categories will be rendered here via JS -->
+            </div>
+
+            <footer class="max-w-4xl mx-auto mt-20 pt-8 border-t border-slate-200 text-center">
+                <p class="text-sm text-slate-400">© 2024 极简导航 - 基于现代网页技术构建</p>
+                <div class="flex justify-center gap-4 mt-4">
+                    <a href="#" class="text-slate-300 hover:text-slate-500"><i data-lucide="github" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-slate-300 hover:text-slate-500"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-slate-300 hover:text-slate-500"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Mobile Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-30 hidden md:hidden"></div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

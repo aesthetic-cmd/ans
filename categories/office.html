@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI办公工具 - 极简导航</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Mobile Header -->
+    <header class="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                <i data-lucide="compass" class="text-white w-5 h-5"></i>
+            </div>
+            <span class="font-bold text-slate-800">极简导航</span>
+        </div>
+        <button id="menu-toggle" class="p-2 text-slate-600">
+            <i data-lucide="menu"></i>
+        </button>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="fixed md:sticky top-0 left-0 h-screen w-64 bg-white border-r z-40 sidebar-transition sidebar-closed md:translate-x-0 custom-scrollbar overflow-y-auto">
+            <div class="p-6 hidden md:flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-200">
+                    <i data-lucide="compass" class="text-white"></i>
+                </div>
+                <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-800 to-slate-600">极简导航</h1>
+            </div>
+
+            <nav class="px-4 py-2 space-y-1" id="category-nav">
+                <p class="px-3 py-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">常用推荐</p>
+                <a href="../index.html#recommend" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="star" class="w-5 h-5"></i>
+                    <span>精选推荐</span>
+                </a>
+                <a href="../index.html#tools" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="wrench" class="w-5 h-5"></i>
+                    <span>在线工具</span>
+                </a>
+                <a href="../index.html#design" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="palette" class="w-5 h-5"></i>
+                    <span>设计资源</span>
+                </a>
+
+                <p class="px-3 py-2 mt-6 text-xs font-semibold text-slate-400 uppercase tracking-wider">技术开发</p>
+                <a href="../index.html#dev" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="code" class="w-5 h-5"></i>
+                    <span>开发框架</span>
+                </a>
+                <a href="../index.html#learning" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                    <span>学习平台</span>
+                </a>
+                <a href="../index.html#ai" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                    <span>人工智能</span>
+                </a>
+
+                <p class="px-3 py-2 mt-6 text-xs font-semibold text-slate-400 uppercase tracking-wider">其他分类</p>
+                <a href="../index.html#fun" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors">
+                    <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                    <span>摸鱼神技</span>
+                </a>
+            </nav>
+
+            <div class="mt-auto p-6 border-t">
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <p class="text-sm font-medium text-slate-800 mb-1">投稿资源</p>
+                    <p class="text-xs text-slate-500 mb-3">发现好站？欢迎向我们推荐分享。</p>
+                    <button class="w-full py-2 bg-white border border-slate-200 text-slate-600 text-xs font-semibold rounded-lg hover:border-blue-500 hover:text-blue-500 transition-colors">立即提交</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 min-w-0 p-4 md:p-8 lg:p-12">
+            <!-- Search Bar -->
+            <div class="max-w-4xl mx-auto mb-12">
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 group-focus-within:text-blue-500 transition-colors"></i>
+                    </div>
+                    <input type="text" id="search-input" placeholder="输入关键字搜索AI办公工具..." 
+                        class="block w-full pl-14 pr-4 py-4 bg-white border border-slate-200 rounded-2xl shadow-sm focus:ring-2 focus:ring-blue-100 focus:border-blue-400 transition-all outline-none text-slate-700">
+                </div>
+                <div class="flex flex-wrap gap-2 mt-4 px-2 overflow-x-auto whitespace-nowrap pb-2 no-scrollbar">
+                    <span class="text-xs text-slate-400 font-medium py-1">热门搜索:</span>
+                    <button class="search-tag text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-500 px-3 py-1 rounded-full transition-colors">Microsoft 365 Copilot</button>
+                    <button class="search-tag text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-500 px-3 py-1 rounded-full transition-colors">Notion AI</button>
+                    <button class="search-tag text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-500 px-3 py-1 rounded-full transition-colors">Slack AI</button>
+                    <button class="search-tag text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-500 px-3 py-1 rounded-full transition-colors">Google Workspace AI</button>
+                </div>
+            </div>
+
+            <!-- Category Header -->
+            <div class="max-w-4xl mx-auto mb-8">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600">
+                        <i data-lucide="briefcase" class="w-6 h-6"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-slate-800">AI办公工具</h1>
+                </div>
+                <p class="text-slate-500">精选高质量AI办公工具，帮助提高工作效率和协作能力。</p>
+            </div>
+
+            <!-- Tool List -->
+            <div id="content-area" class="max-w-4xl mx-auto space-y-12">
+                <section>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Microsoft 365 Copilot -->
+                        <a href="https://www.microsoft.com/en-us/microsoft-365/copilot" target="_blank" class="card-hover bg-white p-6 rounded-xl border border-slate-100 flex flex-col">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center border border-slate-100 p-2">
+                                    <img src="https://www.microsoft.com/favicon.ico" alt="Microsoft 365 Copilot" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800 hover:text-blue-600 transition-colors">Microsoft 365 Copilot</h3>
+                                    <div class="flex gap-1 mt-1">
+                                        <span class="text-xs bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full">热门</span>
+                                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">微软</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-500 flex-1 mb-4">集成在Microsoft 365中的AI助手，帮助用户在Word、Excel、PowerPoint等应用中提高工作效率。</p>
+                            <div class="pt-4 border-t">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>Microsoft</span>
+                                    <span>付费</span>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <!-- Notion AI -->
+                        <a href="https://www.notion.so/ai" target="_blank" class="card-hover bg-white p-6 rounded-xl border border-slate-100 flex flex-col">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center border border-slate-100 p-2">
+                                    <img src="https://www.notion.so/favicon.ico" alt="Notion AI" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800 hover:text-blue-600 transition-colors">Notion AI</h3>
+                                    <div class="flex gap-1 mt-1">
+                                        <span class="text-xs bg-purple-100 text-purple-600 px-2 py-0.5 rounded-full">笔记</span>
+                                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">生产力</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-500 flex-1 mb-4">Notion集成的AI助手，支持生成内容、摘要、翻译等功能，提高笔记和文档创作效率。</p>
+                            <div class="pt-4 border-t">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>Notion</span>
+                                    <span>付费</span>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <!-- Slack AI -->
+                        <a href="https://slack.com/intl/en-cn/ai" target="_blank" class="card-hover bg-white p-6 rounded-xl border border-slate-100 flex flex-col">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center border border-slate-100 p-2">
+                                    <img src="https://slack.com/favicon.ico" alt="Slack AI" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800 hover:text-blue-600 transition-colors">Slack AI</h3>
+                                    <div class="flex gap-1 mt-1">
+                                        <span class="text-xs bg-green-100 text-green-600 px-2 py-0.5 rounded-full">协作</span>
+                                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">沟通</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-500 flex-1 mb-4">Slack集成的AI助手，支持总结对话、查找信息、生成回复等功能，提高团队协作效率。</p>
+                            <div class="pt-4 border-t">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>Slack</span>
+                                    <span>付费</span>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <!-- Google Workspace AI -->
+                        <a href="https://workspace.google.com/intl/en/ai/" target="_blank" class="card-hover bg-white p-6 rounded-xl border border-slate-100 flex flex-col">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center border border-slate-100 p-2">
+                                    <img src="https://workspace.google.com/favicon.ico" alt="Google Workspace AI" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800 hover:text-blue-600 transition-colors">Google Workspace AI</h3>
+                                    <div class="flex gap-1 mt-1">
+                                        <span class="text-xs bg-red-100 text-red-600 px-2 py-0.5 rounded-full">Google</span>
+                                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">办公套件</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-500 flex-1 mb-4">Google Workspace集成的AI功能，支持在Docs、Sheets、Slides等应用中生成内容和分析数据。</p>
+                            <div class="pt-4 border-t">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>Google</span>
+                                    <span>付费</span>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <!-- Grammarly Business -->
+                        <a href="https://www.grammarly.com/business" target="_blank" class="card-hover bg-white p-6 rounded-xl border border-slate-100 flex flex-col">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center border border-slate-100 p-2">
+                                    <img src="https://www.grammarly.com/favicon.ico" alt="Grammarly Business" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800 hover:text-blue-600 transition-colors">Grammarly Business</h3>
+                                    <div class="flex gap-1 mt-1">
+                                        <span class="text-xs bg-yellow-100 text-yellow-600 px-2 py-0.5 rounded-full">写作</span>
+                                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">语法检查</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-500 flex-1 mb-4">AI写作助手，支持语法检查、风格改进、内容生成等功能，提高团队写作质量。</p>
+                            <div class="pt-4 border-t">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>Grammarly</span>
+                                    <span>付费</span>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <!-- Zoom AI Companion -->
+                        <a href="https://www.zoom.com/en/products/ai" target="_blank" class="card-hover bg-white p-6 rounded-xl border border-slate-100 flex flex-col">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center border border-slate-100 p-2">
+                                    <img src="https://www.zoom.com/favicon.ico" alt="Zoom AI Companion" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-slate-800 hover:text-blue-600 transition-colors">Zoom AI Companion</h3>
+                                    <div class="flex gap-1 mt-1">
+                                        <span class="text-xs bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full">会议</span>
+                                        <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">视频</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-500 flex-1 mb-4">Zoom集成的AI助手，支持会议总结、实时翻译、行动项提取等功能，提高会议效率。</p>
+                            <div class="pt-4 border-t">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>Zoom</span>
+                                    <span>付费</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="max-w-4xl mx-auto mt-20 pt-8 border-t border-slate-200 text-center">
+                <p class="text-sm text-slate-400">© 2024 极简导航 - 基于现代网页技术构建</p>
+                <div class="flex justify-center gap-4 mt-4">
+                    <a href="#" class="text-slate-300 hover:text-slate-500"><i data-lucide="github" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-slate-300 hover:text-slate-500"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-slate-300 hover:text-slate-500"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Mobile Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-30 hidden md:hidden"></div>
+
+    <script type="module" src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "ai-nav-simple",
+  "version": "1.0.0",
+  "description": "A simple AI-powered navigation website",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "build": "echo 'Building static site...'",
+    "deploy": "vercel deploy"
+  },
+  "keywords": [
+    "navigation",
+    "ai",
+    "static-site"
+  ],
+  "author": "",
+  "license": "MIT"
+}
